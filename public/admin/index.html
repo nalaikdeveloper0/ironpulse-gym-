@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Admin — IronPulse Gym</title>
+    <link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Iron<span>Pulse</span> Admin</h1>
+            <p>Secure staff dashboard — manage inquiries, memberships, and bookings.</p>
+        </header>
+
+        <div id="loginView" class="login-card">
+            <h2 style="margin-bottom: 1rem;">Staff Login</h2>
+            <p id="loginError" class="error"></p>
+            <form id="loginForm">
+                <input type="email" name="email" placeholder="Admin email" required autocomplete="username">
+                <input type="password" name="password" placeholder="Password" required autocomplete="current-password">
+                <button type="submit" class="btn">Sign In</button>
+            </form>
+            <p style="margin-top: 1rem; color: var(--muted); font-size: 0.85rem;">
+                <a href="/" style="color: var(--accent);">← Back to website</a>
+            </p>
+        </div>
+
+        <div id="dashboardView" class="dashboard hidden">
+            <div class="top-bar">
+                <div>
+                    <h2>Dashboard</h2>
+                    <p style="color: var(--muted); font-size: 0.9rem;">Logged in as <span id="adminEmail"></span></p>
+                </div>
+                <button id="logoutBtn" class="btn-outline">Logout</button>
+            </div>
+
+            <div class="stats">
+                <div class="stat-card"><strong id="statContacts">0</strong><span>New contacts</span></div>
+                <div class="stat-card"><strong id="statMemberships">0</strong><span>New memberships</span></div>
+                <div class="stat-card"><strong id="statBookings">0</strong><span>New bookings</span></div>
+                <div class="stat-card"><strong id="statSubscribers">0</strong><span>Newsletter subscribers</span></div>
+            </div>
+
+            <div class="tabs">
+                <button class="tab active" data-tab="contacts">Contacts</button>
+                <button class="tab" data-tab="memberships">Memberships</button>
+                <button class="tab" data-tab="bookings">Bookings</button>
+            </div>
+
+            <div style="overflow-x: auto;">
+                <table>
+                    <thead id="tableHead"></thead>
+                    <tbody id="tableBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <script src="/admin/admin.js"></script>
+</body>
+</html>
